@@ -11,7 +11,7 @@ const PokemonResult = ({loadNewPokemon, gameState}: Props) => {
   }
 
   return (
-    <div className={`mt-3 text-center text-${gameState === GameState.Correct ? "success" : "danger"}`}>
+    <div className={`my-3 text-center text-${gameState === GameState.Correct ? "success" : "danger"}`}>
       {gameState === GameState.Correct ? (
         <h2>Correcto <i className="bi bi-arrow-through-heart-fill"></i></h2>
       ) : (

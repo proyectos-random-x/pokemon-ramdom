@@ -3,12 +3,23 @@ import { useWindowSize } from "react-use";
 import PokemonDisplay from "./components/pokemon-display"
 import PokemonForm from "./components/pokemon-form"
 import PokemonResult from "./components/pokemon-result"
+import Statistics from "./components/statistics";
 // Hook
 import { GameState, useGameManager } from "./hooks/use-game-manager"
 
 const App = () => {
 
-  const { loadNewPokemon, pokemon, error, loading, handlePokemonNameSubmit, gameState } = useGameManager()
+  const { 
+    loadNewPokemon, 
+    pokemon, 
+    error, 
+    loading, 
+    handlePokemonNameSubmit, 
+    gameState,
+    stats,
+    winRate,
+    resetStats
+  } = useGameManager()
 
   const { width, height } = useWindowSize(); 
 
@@ -26,6 +37,7 @@ const App = () => {
           <PokemonDisplay pokemon={pokemon} loading={loading} gameState={gameState} />
           <PokemonForm handlePokemonNameSubmit={handlePokemonNameSubmit} gameState={gameState} />
           <PokemonResult loadNewPokemon={loadNewPokemon} gameState={gameState} />
+          <Statistics wins={stats.wins} losses={stats.losses} winRate={winRate} onReset={resetStats} />
         </div>
       </div>
     </div>
